@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+ <meta name="theme-color" content="#111416">
+ <meta name="description" content="BART ENERGY — интерактивная демонстрация подбора и компоновки электротехнического оборудования.">
+ <title>BART ENERGY — Соберите свой щит</title>
+ <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+ <link rel="preload" href="assets/fonts/noto-regular.woff" as="font" type="font/woff" crossorigin>
+ <link rel="preload" href="assets/fonts/noto-bold.woff" as="font" type="font/woff" crossorigin>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-breaker" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 8h12M6 17h12M10 12h4v3h-4zM12 5v1M12 19v.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-4 8-8 9.5-4-1.5-8-4.5-8-9.5V6l8-3.5Z"/><path d="m13 7-4 6h4l-1 4"/></symbol>
+  <symbol id="i-control" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/><rect x="7" y="4" width="4" height="6" rx="1"/><rect x="14" y="14" width="4" height="6" rx="1"/></symbol>
+  <symbol id="i-meter" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="6" y="7" width="12" height="6" rx="1"/><path d="M6 16h4m4 0h4"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/><path d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 21h16M6 21V3h11v18M8 3l7 2v16l-7-2Z"/><path d="M13 12v1"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="i-front" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h10"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 1 1 2.3 6.8M3.5 5v6h6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H10a6 6 0 0 0-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h2M3 12h2M3 19h2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="m5 3 4 1 1.8 5-2.6 2.1a15 15 0 0 0 4.7 4.7l2.1-2.6L20 15l1 4c0 2-2.4 2.5-4 2.1C9.5 19.3 4.7 14.5 2.9 7 2.5 5.4 3 3 5 3Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 3v6M3 10l-2 2 2 2m18-4 2 2-2 2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-.8 4.8L8 20 20 8l-4-4L4 16ZM13 7l4 4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 12h1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10m-10 5h10m-10 5h10"/></symbol>
+ </svg>
+ <a class="skip" href="#constructor" data-i18n="skip">К конструктору</a>
+ <header class="masthead" id="top">
+  <div class="header-inner wrap">
+   <a class="brand" href="#top" aria-label="BART ENERGY"><img src="assets/logo-dark.webp" alt="BART ENERGY"></a>
+   <nav class="desktop-nav" aria-label="Навигация"><a href="#constructor" class="nav-current" data-i18n="navBuilder">Конструктор</a><a href="#catalog" data-i18n="navCatalog">Каталог</a><a href="#about" data-i18n="navAbout">Как это работает</a></nav>
+   <div class="header-end">
+    <div class="language-picker" aria-label="Язык"><button type="button" data-lang="ru" class="active">RU</button><button type="button" data-lang="kg">KG</button><button type="button" data-lang="en">EN</button></div>
+    <a class="header-list" href="#selection" aria-label="Перечень оборудования"><svg class="icon"><use href="#i-list"/></svg><span data-i18n="list">Перечень</span><b id="header-count">12</b></a>
+    <button type="button" class="menu-toggle icon-btn" id="menu-toggle" aria-label="Меню" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+   </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" hidden aria-label="Навигация"><a href="#constructor" data-i18n="navBuilder">Конструктор</a><a href="#catalog" data-i18n="navCatalog">Каталог</a><a href="#about" data-i18n="navAbout">Как это работает</a></nav>
+ </header>
+ <main>
+  <section class="hero wrap" id="constructor">
+   <div class="hero-heading">
+    <div>
+     <div class="eyebrow"><span class="accent-square"></span><span data-i18n="eyebrow">BART / ИНТЕРАКТИВНЫЙ КАТАЛОГ</span></div>
+     <h1 data-i18n="heroTitle">Соберите свой щит<span>.</span></h1>
+    </div>
+    <div class="hero-lede"><p data-i18n="heroDesc">Выбирайте оборудование, устанавливайте его на рейки и смотрите, как меняется комплектация. Энергия начинается с деталей.</p><div class="hero-meta"><span class="stamp"><svg class="icon"><use href="#i-cube"/></svg><span data-i18n="interactive3d">Интерактивное 3D</span></span><span class="small-meta" data-i18n="demoTag">Демо-компоновка</span></div></div>
+   </div>
+   <div class="workspace">
+    <aside class="device-panel" aria-label="Выбор оборудования">
+     <div class="pane-title"><span class="mini-label" data-i18n="selectLabel">КОМПЛЕКТУЮЩИЕ</span><h2 data-i18n="selectHeading">Оборудование</h2><p data-i18n="selectHint">Выберите раздел и установите элемент.</p></div>
+     <div id="module-categories" class="module-categories" role="group" aria-label="Категории модулей"></div>
+     <div class="module-list-head"><span id="module-list-label" data-i18n="available">Доступные модули</span><span id="module-count"></span></div>
+     <div class="module-list" id="module-list"></div>
+     <div class="device-foot"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="addHint">Нажмите «+», чтобы разместить модуль в щите</span><a class="back-to-stage" href="#stage" data-i18n="seePanel">К щиту</a></div>
+    </aside>
+    <section class="studio" aria-label="Трёхмерный электрощит">
+     <div class="studio-top">
+      <div class="model-title"><span class="model-identifier">BART / BOX <span id="box-number">36</span></span><span class="caption" data-i18n="modelCaption">Модульный шкаф</span></div>
+      <label class="capacity-wrap"><span class="sr-only" data-i18n="capacity">Размер щита</span><select id="capacity" aria-label="Размер щита"><option value="24">24 M</option><option value="36" selected>36 M</option><option value="48">48 M</option></select></label>
+      <button class="small-btn exploded-btn" id="explode-toggle" type="button" aria-label="Разнести элементы" aria-pressed="false" title="Разнести элементы"><svg class="icon"><use href="#i-layers"/></svg></button>
+      <button class="small-btn door-button active" id="door-toggle" type="button" aria-pressed="true"><svg class="icon"><use href="#i-door"/></svg><span data-i18n="doorOpen">Дверца</span></button>
+     </div>
+     <div class="stage" id="stage" tabindex="0" role="region" aria-label="Трёхмерный щит. Перетаскивайте для вращения, нажмите на модуль для выбора">
+      <img class="stage-preview" src="assets/studio.webp" alt="Открытый электрощит с установленными автоматами, контакторами и счётчиком">
+      <div class="studio-grid" aria-hidden="true"></div>
+      <div class="stage-top-hud"><div class="live-badge"><span></span><b>3D</b><span id="mode-text" data-i18n="liveView">КОМПОНОВКА</span></div><span class="studio-index" id="stage-meter">36M / 3 DIN</span></div>
+      <div class="stage-bottom-hud">
+       <div class="rotate-help"><svg class="icon"><use href="#i-mouse"/></svg><span data-i18n="rotateHelp">Поверните щит</span></div>
+       <div class="stage-controls" role="group" aria-label="Управление видом">
+        <button id="view-front" type="button" class="view-btn" data-tooltip="Вид спереди" aria-label="Вид спереди"><svg class="icon"><use href="#i-front"/></svg></button>
+        <button id="zoom-out" type="button" class="view-btn" data-tooltip="Уменьшить" aria-label="Уменьшить"><svg class="icon"><use href="#i-minus"/></svg></button>
+        <button id="zoom-in" type="button" class="view-btn" data-tooltip="Увеличить" aria-label="Увеличить"><svg class="icon"><use href="#i-plus"/></svg></button>
+        <button id="view-reset" type="button" class="view-btn" data-tooltip="Сбросить вид" aria-label="Сбросить вид"><svg class="icon"><use href="#i-reset"/></svg></button>
+       </div>
+      </div>
+     </div>
+     <div class="studio-bottom">
+      <div class="rail-selector"><div class="rail-caption"><span data-i18n="mountingRail">Рейка для установки</span><strong id="active-rail-label">01 / 03</strong></div><div id="rails" class="rails"></div></div>
+      <div class="preset-controls"><label for="preset-select" class="mini-label" data-i18n="presetLabel">КОМПОНОВКА</label><select id="preset-select" aria-label="Пример компоновки"><option value="custom" data-i18n="presetCustom">Моя сборка</option><option value="starter" data-i18n="presetStarter">Готовый пример</option><option value="control" data-i18n="presetControl">Блок управления</option><option value="empty" data-i18n="presetEmpty">Начать с нуля</option></select></div>
+     </div>
+     <p class="stage-note" data-i18n="visualNote">Модели и размеры условные. Компоновка не является электрической схемой.</p>
+    </section>
+    <aside class="selection-panel" id="selection" aria-label="Выбранное оборудование">
+     <div class="pane-title selection-title"><div><span class="mini-label" data-i18n="assemblyLabel">КОМПЛЕКТАЦИЯ</span><h2 data-i18n="yourPanel">Ваш щит</h2></div><div class="history-buttons"><button type="button" class="icon-btn" id="undo" aria-label="Отменить" title="Отменить"><svg class="icon"><use href="#i-undo"/></svg></button><button type="button" class="icon-btn" id="redo" aria-label="Повторить" title="Повторить"><svg class="icon"><use href="#i-redo"/></svg></button></div></div>
+     <div class="occupancy">
+      <div class="occupancy-number"><div><strong id="used-count">23</strong><span> / <b id="total-count">36</b></span></div><div class="occupancy-right"><b id="free-count">13</b><span data-i18n="freeModules">свободно</span></div></div>
+      <div class="occupancy-track" role="progressbar" aria-label="Занято модулей" aria-valuemin="0" aria-valuemax="36" aria-valuenow="23"><span id="occupancy-bar"></span></div>
+      <div class="occupancy-label"><span data-i18n="usedModules">Занято модулей</span><b id="percent">64%</b></div>
+     </div>
+     <div class="selection-divider"></div>
+     <div class="selection-list-heading"><span data-i18n="installed">Установлено</span><span id="installed-count">12</span></div>
+     <div class="selection-list" id="selection-list"></div>
+     <div id="selected-detail" class="selected-detail" hidden></div>
+     <div class="selection-footer">
+      <div id="extras-mini"></div>
+      <button type="button" class="primary-btn export-btn" id="export"><svg class="icon"><use href="#i-download"/></svg><span data-i18n="export">Скачать перечень</span></button>
+      <div class="secondary-actions"><button type="button" id="copy-list"><svg class="icon"><use href="#i-copy"/></svg><span data-i18n="copy">Копировать</span></button><button type="button" id="print-list"><svg class="icon"><use href="#i-print"/></svg><span data-i18n="print">Печать</span></button></div>
+     </div>
+    </aside>
+   </div>
+   <div class="builder-foot"><span><span class="save-mark"><svg class="icon"><use href="#i-check"/></svg></span><span id="save-status" data-i18n="saved">Комплектация сохраняется на устройстве</span></span><button type="button" id="clear-build" class="text-btn" data-i18n="clear">Очистить щит</button></div>
+  </section>
+
+  <section class="method wrap" id="about">
+   <div class="method-intro"><span class="eyebrow"><span class="accent-square"></span><span data-i18n="methodLabel">ОТ ЭЛЕМЕНТА К СБОРКЕ</span></span><h2 data-i18n="methodHeading">Подбор становится<br>наглядным.</h2><p data-i18n="methodDesc">Не просто листайте каталог — попробуйте, как элементы располагаются внутри корпуса.</p></div>
+   <div class="method-steps">
+    <article><span class="step-icon"><svg class="icon"><use href="#i-breaker"/></svg></span><div><h3 data-i18n="step1">Выберите устройство</h3><p data-i18n="step1p">Автоматы, контакторы, защита, учёт и клеммы в одном месте.</p></div></article>
+    <article><span class="step-icon"><svg class="icon"><use href="#i-box"/></svg></span><div><h3 data-i18n="step2">Разместите на рейке</h3><p data-i18n="step2p">Меняйте вместимость корпуса и расположение модулей.</p></div></article>
+    <article><span class="step-icon"><svg class="icon"><use href="#i-list"/></svg></span><div><h3 data-i18n="step3">Получите перечень</h3><p data-i18n="step3p">Сохраните выбранные позиции для последующего согласования.</p></div></article>
+   </div>
+  </section>
+
+  <section class="catalog-section" id="catalog">
+   <div class="wrap catalog-inner">
+    <div class="catalog-heading"><div><div class="eyebrow"><span class="accent-square"></span><span data-i18n="catalogLabel">BART / КАТАЛОГ</span></div><h2 data-i18n="catalogHeading">Всё оборудование<span>.</span></h2></div><p data-i18n="catalogDesc">От модульных аппаратов до промышленного оборудования. Откройте карточку, чтобы посмотреть фотографии и характеристики.</p></div>
+    <div class="catalog-toolbar">
+     <label class="catalog-search"><svg class="icon"><use href="#i-search"/></svg><input id="catalog-search" type="search" placeholder="Название, артикул или характеристика" aria-label="Поиск в каталоге"></label>
+     <label class="catalog-select"><span class="sr-only" data-i18n="categories">Категория</span><select id="catalog-category" aria-label="Категория"></select></label>
+     <span id="catalog-count" class="catalog-count"></span>
+    </div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+    <div id="catalog-empty" class="catalog-empty" hidden><svg class="icon"><use href="#i-search"/></svg><strong data-i18n="notFound">Ничего не найдено</strong><p data-i18n="tryAgain">Измените запрос или выберите другую категорию.</p><button type="button" class="light-button" id="reset-catalog" data-i18n="resetFilter">Сбросить фильтры</button></div>
+    <div class="catalog-more"><button id="load-more" type="button" class="light-button" data-i18n="showMore">Показать ещё</button><span data-i18n="snapshotNote">Демо-данные каталога. Наличие и цены уточняются.</span></div>
+   </div>
+  </section>
+ </main>
+ <footer class="site-footer">
+  <div class="wrap footer-main"><div class="footer-brand"><img src="assets/logo-dark.webp" alt="BART ENERGY"><p data-i18n="footerTag">Электротехническое оборудование</p></div><div><h3 data-i18n="contact">Связаться</h3><a href="tel:0555772319">0555 772 319</a><p id="footer-address">Кыргызстан, Бишкек, ТК «Табылга», ул. Жибек-Жолу, 150</p></div><div><h3 data-i18n="navigation">Навигация</h3><a href="#constructor" data-i18n="navBuilder">Конструктор</a><a href="#catalog" data-i18n="navCatalog">Каталог</a><a href="#top" data-i18n="backTop">В начало</a></div></div>
+  <div class="wrap footer-bottom"><span>© BART ENERGY · 2026</span><span data-i18n="footerDemo">Демонстрационная версия · без отправки заявок</span></div>
+ </footer>
+ <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="dialog-heading"><div class="dialog-shell"><button type="button" class="dialog-close icon-btn" id="close-dialog" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button><div id="dialog-content"></div></div></dialog>
+ <div class="toast" id="toast" role="status" aria-live="polite" hidden><span class="toast-icon"><svg class="icon"><use href="#i-check"/></svg></span><span id="toast-text"></span></div>
+ <div id="print-area" class="print-area" aria-hidden="true"></div>
+ <noscript><div class="noscript">Для интерактивного конструктора необходимо включить JavaScript.</div></noscript>
+ <script defer src="catalog-data.js"></script>
+ <script defer src="core.js"></script>
+ <script defer src="i18n.js"></script>
+ <script defer src="assets/vendor/three.min.js"></script>
+ <script defer src="model.js"></script>
+ <script defer src="raster.js"></script>
+ <script defer src="viewer.js"></script>
+ <script defer src="app.js"></script>
+</body>
+</html>
